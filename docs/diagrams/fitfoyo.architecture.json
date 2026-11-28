@@ -4,10 +4,7 @@
   "meta": {
     "title": "FitFoYo 아키텍처",
     "quality_profile": "showcase",
-    "viewBox": [
-      1210,
-      740
-    ],
+    "viewBox": [1210, 740],
     "repository": {
       "url": "https://github.com/smnm1998/fit-fo-yo",
       "revision": "66435c541dbc0cf0d9909e9fac74e300ff156924"
@@ -19,42 +16,24 @@
       "type": "external",
       "label": "브라우저",
       "sublabel": "사용자",
-      "pos": [
-        40,
-        330
-      ],
-      "size": [
-        130,
-        62
-      ]
+      "pos": [40, 330],
+      "size": [130, 62]
     },
     {
       "id": "webClient",
       "type": "frontend",
       "label": "Client Components",
       "sublabel": "Zustand · Optimistic UI",
-      "pos": [
-        240,
-        200
-      ],
-      "size": [
-        170,
-        66
-      ]
+      "pos": [240, 200],
+      "size": [170, 66]
     },
     {
       "id": "webBff",
       "type": "frontend",
       "label": "BFF Layer",
       "sublabel": "Route Handlers · proxy.ts",
-      "pos": [
-        240,
-        460
-      ],
-      "size": [
-        170,
-        66
-      ],
+      "pos": [240, 460],
+      "size": [170, 66],
       "sources": [
         {
           "path": "apps/web/proxy.ts"
@@ -66,14 +45,8 @@
       "type": "backend",
       "label": "NestJS API",
       "sublabel": "apps/api",
-      "pos": [
-        500,
-        330
-      ],
-      "size": [
-        170,
-        66
-      ],
+      "pos": [500, 330],
+      "size": [170, 66],
       "tag": "helmet · CORS · Throttler · ValidationPipe",
       "sources": [
         {
@@ -86,14 +59,8 @@
       "type": "security",
       "label": "Auth Module",
       "sublabel": "JWT 회전 · Google OAuth",
-      "pos": [
-        760,
-        60
-      ],
-      "size": [
-        170,
-        66
-      ],
+      "pos": [760, 60],
+      "size": [170, 66],
       "tag": "게스트 정리 Cron 03:00",
       "sources": [
         {
@@ -106,14 +73,8 @@
       "type": "backend",
       "label": "Domain Services",
       "sublabel": "Records · Profile · 추천",
-      "pos": [
-        760,
-        250
-      ],
-      "size": [
-        170,
-        66
-      ],
+      "pos": [760, 250],
+      "size": [170, 66],
       "tag": "추천 생성 Cron 04:00",
       "sources": [
         {
@@ -126,14 +87,8 @@
       "type": "backend",
       "label": "AI Engine",
       "sublabel": "Function Calling · 2-pass",
-      "pos": [
-        760,
-        440
-      ],
-      "size": [
-        170,
-        66
-      ],
+      "pos": [760, 440],
+      "size": [170, 66],
       "tag": "도메인 이탈 필터",
       "sources": [
         {
@@ -146,14 +101,8 @@
       "type": "backend",
       "label": "NutritionService",
       "sublabel": "칼로리 근거 조회",
-      "pos": [
-        760,
-        630
-      ],
-      "size": [
-        170,
-        66
-      ],
+      "pos": [760, 630],
+      "size": [170, 66],
       "tag": "FoodNutrition 캐시",
       "sources": [
         {
@@ -166,42 +115,24 @@
       "type": "external",
       "label": "Google OAuth",
       "sublabel": "OAuth 2.0",
-      "pos": [
-        1020,
-        63
-      ],
-      "size": [
-        150,
-        60
-      ]
+      "pos": [1020, 63],
+      "size": [150, 60]
     },
     {
       "id": "db",
       "type": "database",
       "label": "PostgreSQL",
       "sublabel": "Neon · Prisma",
-      "pos": [
-        1020,
-        253
-      ],
-      "size": [
-        150,
-        60
-      ]
+      "pos": [1020, 253],
+      "size": [150, 60]
     },
     {
       "id": "openai",
       "type": "external",
       "label": "OpenAI API",
       "sublabel": "gpt-4.1-mini",
-      "pos": [
-        1020,
-        443
-      ],
-      "size": [
-        150,
-        60
-      ],
+      "pos": [1020, 443],
+      "size": [150, 60],
       "sources": [
         {
           "path": "apps/api/src/ai/openai.client.ts"
@@ -213,14 +144,8 @@
       "type": "external",
       "label": "식약처 영양성분 API",
       "sublabel": "공공데이터포털",
-      "pos": [
-        1020,
-        633
-      ],
-      "size": [
-        150,
-        60
-      ],
+      "pos": [1020, 633],
+      "size": [150, 60],
       "sources": [
         {
           "path": "apps/api/src/nutrition/mfds.client.ts"
@@ -232,21 +157,12 @@
     {
       "kind": "region",
       "label": "Vercel · apps/web",
-      "wraps": [
-        "webClient",
-        "webBff"
-      ]
+      "wraps": ["webClient", "webBff"]
     },
     {
       "kind": "region",
       "label": "Railway · apps/api",
-      "wraps": [
-        "apiCore",
-        "auth",
-        "domain",
-        "aiEngine",
-        "nutrition"
-      ]
+      "wraps": ["apiCore", "auth", "domain", "aiEngine", "nutrition"]
     }
   ],
   "connections": [
@@ -263,10 +179,7 @@
       "to": "webBff",
       "label": "fetch (데이터 요청)",
       "variant": "emphasis",
-      "labelAt": [
-        325,
-        363
-      ]
+      "labelAt": [325, 363]
     },
     {
       "id": "bff-to-browser",
@@ -289,12 +202,7 @@
       "label": "인증 라우팅",
       "fromSide": "top",
       "toSide": "left",
-      "via": [
-        [
-          585,
-          93
-        ]
-      ]
+      "via": [[585, 93]]
     },
     {
       "id": "api-to-domain",
@@ -336,10 +244,7 @@
       "to": "openai",
       "label": "Function Calling (2-pass)",
       "variant": "emphasis",
-      "labelAt": [
-        975,
-        520
-      ]
+      "labelAt": [975, 520]
     },
     {
       "id": "ai-to-domain",
@@ -363,10 +268,7 @@
       "from": "aiEngine",
       "to": "nutrition",
       "label": "칼로리 grounding",
-      "labelAt": [
-        845,
-        568
-      ]
+      "labelAt": [845, 568]
     },
     {
       "id": "nutrition-to-mfds",
