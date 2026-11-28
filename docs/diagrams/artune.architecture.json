@@ -4,10 +4,7 @@
   "meta": {
     "title": "Artune 시스템 아키텍처",
     "quality_profile": "showcase",
-    "viewBox": [
-      1420,
-      652
-    ],
+    "viewBox": [1420, 652],
     "repository": {
       "url": "https://github.com/smnm1998/artune",
       "revision": "4c444f9877e1b91439894e6d46d2554b60a0e936"
@@ -19,14 +16,8 @@
       "type": "frontend",
       "label": "프론트엔드",
       "sublabel": "React 19 + Vite · Vercel",
-      "pos": [
-        40,
-        280
-      ],
-      "size": [
-        170,
-        64
-      ],
+      "pos": [40, 280],
+      "size": [170, 64],
       "tag": "본 곡 이력 localStorage",
       "sources": [
         {
@@ -39,14 +30,8 @@
       "type": "backend",
       "label": "EmotionService",
       "sublabel": "스트림 오케스트레이터",
-      "pos": [
-        290,
-        280
-      ],
-      "size": [
-        170,
-        64
-      ],
+      "pos": [290, 280],
+      "size": [170, 64],
       "sources": [
         {
           "path": "apps/backend/src/emotion/emotion.service.ts"
@@ -58,14 +43,8 @@
       "type": "backend",
       "label": "OpenAIService",
       "sublabel": "감정 · 공감 문구 · 직접 선곡",
-      "pos": [
-        590,
-        90
-      ],
-      "size": [
-        190,
-        64
-      ],
+      "pos": [590, 90],
+      "size": [190, 64],
       "tag": "PickStreamParser",
       "sources": [
         {
@@ -81,14 +60,8 @@
       "type": "backend",
       "label": "MusicService",
       "sublabel": "지역 쿼터 6:3:1",
-      "pos": [
-        590,
-        280
-      ],
-      "size": [
-        190,
-        64
-      ],
+      "pos": [590, 280],
+      "size": [190, 64],
       "tag": "처음 보는 곡 우선",
       "sources": [
         {
@@ -104,14 +77,8 @@
       "type": "backend",
       "label": "DalleService",
       "sublabel": "감정별 정적 아트워크",
-      "pos": [
-        590,
-        470
-      ],
-      "size": [
-        190,
-        64
-      ],
+      "pos": [590, 470],
+      "size": [190, 64],
       "sources": [
         {
           "path": "apps/backend/src/dalle/dalle.service.ts"
@@ -123,14 +90,8 @@
       "type": "backend",
       "label": "ITunesService",
       "sublabel": "곡명 · 아티스트 대조",
-      "pos": [
-        900,
-        280
-      ],
-      "size": [
-        180,
-        64
-      ],
+      "pos": [900, 280],
+      "size": [180, 64],
       "sources": [
         {
           "path": "apps/backend/src/itunes/itunes.service.ts"
@@ -142,42 +103,24 @@
       "type": "database",
       "label": "In-Memory Cache",
       "sublabel": "NestJS CacheModule",
-      "pos": [
-        900,
-        470
-      ],
-      "size": [
-        180,
-        64
-      ]
+      "pos": [900, 470],
+      "size": [180, 64]
     },
     {
       "id": "openaiApi",
       "type": "external",
       "label": "OpenAI API",
       "sublabel": "gpt-6-luna",
-      "pos": [
-        1210,
-        90
-      ],
-      "size": [
-        170,
-        64
-      ]
+      "pos": [1210, 90],
+      "size": [170, 64]
     },
     {
       "id": "itunesApi",
       "type": "external",
       "label": "iTunes Search API",
       "sublabel": "/search · /lookup",
-      "pos": [
-        1210,
-        280
-      ],
-      "size": [
-        170,
-        64
-      ]
+      "pos": [1210, 280],
+      "size": [170, 64]
     }
   ],
   "boundaries": [
