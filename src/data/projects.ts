@@ -93,7 +93,7 @@ export const projects: Project[] = [
     architectureDiagram: {
       src: '/projects/fitfoyo/architecture.html',
       width: 1210,
-      height: 654,
+      height: 740,
     },
     pipeline: {
       stages: [

@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Artune 시스템 아키텍처",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1420,
+      652
+    ],
+    "repository": {
+      "url": "https://github.com/smnm1998/artune",
+      "revision": "4c444f9877e1b91439894e6d46d2554b60a0e936"
+    }
+  },
+  "components": [
+    {
+      "id": "frontend",
+      "type": "frontend",
+      "label": "프론트엔드",
+      "sublabel": "React 19 + Vite · Vercel",
+      "pos": [
+        40,
+        280
+      ],
+      "size": [
+        170,
+        64
+      ],
+      "tag": "본 곡 이력 localStorage",
+      "sources": [
+        {
+          "path": "apps/frontend/src/api/sse.ts"
+        }
+      ]
+    },
+    {
+      "id": "emotionService",
+      "type": "backend",
+      "label": "EmotionService",
+      "sublabel": "스트림 오케스트레이터",
+      "pos": [
+        290,
+        280
+      ],
+      "size": [
+        170,
+        64
+      ],
+      "sources": [
+        {
+          "path": "apps/backend/src/emotion/emotion.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "openaiService",
+      "type": "backend",
+      "label": "OpenAIService",
+      "sublabel": "감정 · 공감 문구 · 직접 선곡",
+      "pos": [
+        590,
+        90
+      ],
+      "size": [
+        190,
+        64
+      ],
+      "tag": "PickStreamParser",
+      "sources": [
+        {
+          "path": "apps/backend/src/openai/openai.service.ts"
+        },
+        {
+          "path": "apps/backend/src/openai/pick-stream.ts"
+        }
+      ]
+    },
+    {
+      "id": "musicService",
+      "type": "backend",
+      "label": "MusicService",
+      "sublabel": "지역 쿼터 6:3:1",
+      "pos": [
+        590,
+        280
+      ],
+      "size": [
+        190,
+        64
+      ],
+      "tag": "처음 보는 곡 우선",
+      "sources": [
+        {
+          "path": "apps/backend/src/music/music.service.ts"
+        },
+        {
+          "path": "apps/backend/src/music/utils/region-quota.util.ts"
+        }
+      ]
+    },
+    {
+      "id": "dalleService",
+      "type": "backend",
+      "label": "DalleService",
+      "sublabel": "감정별 정적 아트워크",
+      "pos": [
+        590,
+        470
+      ],
+      "size": [
+        190,
+        64
+      ],
+      "sources": [
+        {
+          "path": "apps/backend/src/dalle/dalle.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "itunesService",
+      "type": "backend",
+      "label": "ITunesService",
+      "sublabel": "곡명 · 아티스트 대조",
+      "pos": [
+        900,
+        280
+      ],
+      "size": [
+        180,
+        64
+      ],
+      "sources": [
+        {
+          "path": "apps/backend/src/itunes/itunes.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "In-Memory Cache",
+      "sublabel": "NestJS CacheModule",
+      "pos": [
+        900,
+        470
+      ],
+      "size": [
+        180,
+        64
+      ]
+    },
+    {
+      "id": "openaiApi",
+      "type": "external",
+      "label": "OpenAI API",
+      "sublabel": "gpt-6-luna",
+      "pos": [
+        1210,
+        90
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "itunesApi",
+      "type": "external",
+      "label": "iTunes Search API",
+      "sublabel": "/search · /lookup",
+      "pos": [
+        1210,
+        280
+      ],
+      "size": [
+        170,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "백엔드 (NestJS · apps/backend · Railway)",
+      "wraps": [
+        "emotionService",
+        "openaiService",
+        "musicService",
+        "dalleService",
+        "itunesService",
+        "cache"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "stream-request",
+      "from": "frontend",
+      "to": "emotionService",
+      "label": "POST /analyze-stream",
+      "variant": "emphasis",
+      "labelDy": -26
+    },
+    {
+      "id": "pick-stream",
+      "from": "emotionService",
+      "to": "openaiService",
+      "label": "선곡 스트림",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "id": "openai-call",
+      "from": "openaiService",
+      "to": "openaiApi",
+      "label": "stream · Structured Outputs"
+    },
+    {
+      "id": "push-pick",
+      "from": "emotionService",
+      "to": "musicService",
+      "label": "곡 하나씩 push",
+      "variant": "emphasis"
+    },
+    {
+      "id": "resolve",
+      "from": "musicService",
+      "to": "itunesService",
+      "label": "resolveTrack",
+      "variant": "emphasis"
+    },
+    {
+      "id": "itunes-call",
+      "from": "itunesService",
+      "to": "itunesApi",
+      "label": "GET 곡 검색",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cache-io",
+      "from": "itunesService",
+      "to": "cache",
+      "label": "get/set · 6h",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "id": "artwork",
+      "from": "emotionService",
+      "to": "dalleService",
+      "label": "getArtwork",
+      "fromSide": "bottom",
+      "toSide": "left",
+      "variant": "dashed"
+    }
+  ]
+}
