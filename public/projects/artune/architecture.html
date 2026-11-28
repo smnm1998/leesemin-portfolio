@@ -263,11 +263,17 @@ svg {
 .t-muted {
   fill: var(--text-muted);
 }
+.t-frontend {
+  fill: var(--frontend-stroke);
+}
 .t-backend {
   fill: var(--backend-stroke);
 }
 .t-cloud {
   fill: var(--cloud-stroke);
+}
+.t-messagebus {
+  fill: var(--messagebus-stroke);
 }
 svg .semantic-sigil {
   fill: none;
@@ -304,6 +310,10 @@ svg [data-detail-anchor] {
   transform-origin: center;
   transition: transform 160ms ease;
 }
+.diagram-container[data-detail-level="map"] svg [data-detail="context"], .diagram-container[data-detail-level="map"] svg [data-detail="fine"], .diagram-container[data-detail-level="read"] svg [data-detail="fine"] {
+  opacity: 0;
+  pointer-events: none;
+}
 svg[data-focus-active] [data-focus-match][data-detail], svg[data-focus-active] [data-focus-match] [data-detail], svg[data-reach-active] [data-reach-match][data-detail], svg[data-reach-active] [data-reach-match] [data-detail], svg[data-lens-active] [data-lens-match][data-detail], svg[data-lens-active] [data-lens-match] [data-detail], svg[data-legend-preview-active] [data-legend-preview-match][data-detail], svg[data-legend-preview-active] [data-legend-preview-match] [data-detail], svg[data-intent-trace-active] [data-intent-trace-match][data-detail], svg[data-intent-trace-active] [data-intent-trace-match] [data-detail], svg[data-route-active] [data-route-match][data-detail], svg[data-route-active] [data-route-match] [data-detail], svg[data-story-active] [data-story-step][data-detail], svg[data-story-active] [data-story-step] [data-detail], svg[data-relationship-preview-active] [data-relationship-preview][data-detail], svg[data-relationship-preview-active] [data-relationship-preview] [data-detail], svg [data-node-id]:hover [data-detail], svg [data-node-id]:focus-visible [data-detail] {
   opacity: 1;
   pointer-events: auto;
@@ -316,6 +326,9 @@ svg[data-focus-active] [data-focus-match] [data-detail-anchor], svg[data-reach-a
 }
 .a-emphasis {
   stroke: var(--arrow-emphasis); fill: none;
+}
+.a-dashed {
+  stroke: var(--database-stroke); fill: none; stroke-dasharray: 4,4;
 }
 .m-default {
   fill: var(--arrow);
@@ -385,200 +398,160 @@ svg [data-legend-kind]:focus {
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Boundaries (behind everything) -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" x="244" y="24" width="862" height="560" rx="12" class="c-region" stroke-width="1"/>
-        <text x="252" y="42" class="t-cloud" font-size="9" font-weight="600">백엔드 (NestJS · apps/backend)</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" x="260" y="60" width="850" height="494" rx="12" class="c-region" stroke-width="1"/>
+        <text x="268" y="78" class="t-cloud" font-size="9" font-weight="600">백엔드 (NestJS · apps/backend · Railway)</text>
 
         <!-- Connection paths (before components for correct z-order) -->
-        <path data-edge-from="frontend" data-edge-to="emotionService" data-edge-label="POST /analyze · SSE /analyze-stream" data-edge-key="0" data-edge-id="frontend-to-emotion" data-composition-points="200,312;280,312" d="M 200 312 L 280 312" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="emotionService" data-edge-to="openaiService" data-edge-label="analyzeEmotion(text)" data-edge-key="1" data-edge-id="emotion-to-openai" data-composition-points="365,280;365,202;675,202;675,124" d="M 365 280 L 365 210 Q 365 202 373 202 L 667 202 Q 675 202 675 194 L 675 124" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="emotionService" data-edge-to="musicService" data-edge-label="getRecommendations(seeds) × 2 병렬" data-edge-key="2" data-edge-id="emotion-to-music-immerse" data-composition-points="450,312;590,312" d="M 450 312 L 590 312" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="emotionService" data-edge-to="dalleService" data-edge-label="generateDessertImage()" data-edge-key="3" data-edge-id="emotion-to-dalle" data-composition-points="365,344;365,422;675,422;675,500" d="M 365 344 L 365 414 Q 365 422 373 422 L 667 422 Q 675 422 675 430 L 675 500" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="openaiService" data-edge-to="openaiApi" data-edge-label="POST /chat/completions" data-edge-key="4" data-edge-id="openai-to-api" data-composition-points="760,92;1210,92" d="M 760 92 L 1210 92" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="musicService" data-edge-to="lastfmService" data-edge-label="getSimilarTracks(seed) 지역별" data-edge-key="5" data-edge-id="music-to-lastfm" data-composition-points="760,305;830,305;830,172;900,172" d="M 760 305 L 822 305 Q 830 305 830 297 L 830 180 Q 830 172 838 172 L 900 172" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="musicService" data-edge-to="itunesService" data-edge-label="resolveTrack(candidate)" data-edge-key="6" data-edge-id="music-to-itunes" data-composition-points="760,319;830,319;830,452;900,452" d="M 760 319 L 822 319 Q 830 319 830 327 L 830 444 Q 830 452 838 452 L 900 452" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="lastfmService" data-edge-to="lastfmApi" data-edge-label="GET track.getSimilar" data-edge-key="7" data-edge-id="lastfm-to-api" data-composition-points="1070,172;1210,172" d="M 1070 172 L 1210 172" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="itunesService" data-edge-to="itunesApi" data-edge-label="GET /search" data-edge-key="8" data-edge-id="itunes-to-api" data-composition-points="1070,452;1210,452" d="M 1070 452 L 1210 452" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="lastfmService" data-edge-to="cache" data-edge-label="get/set · 6h 버킷" data-edge-key="9" data-edge-id="lastfm-to-cache" data-composition-points="985,204;985,280" d="M 985 204 L 985 280" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="itunesService" data-edge-to="cache" data-edge-label="get/set · 6h 버킷" data-edge-key="10" data-edge-id="itunes-to-cache" data-composition-points="985,420;985,344" d="M 985 420 L 985 344" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="dalleService" data-edge-to="openaiApi" data-edge-label="POST /images/generations" data-edge-key="11" data-edge-id="dalle-to-api" data-composition-points="760,532;1420,532;1420,92;1380,92" d="M 760 532 L 1412 532 Q 1420 532 1420 524 L 1420 100 Q 1420 92 1412 92 L 1380 92" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="frontend" data-edge-to="emotionService" data-edge-label="POST /analyze-stream" data-edge-key="0" data-edge-id="stream-request" data-composition-points="210,312;290,312" d="M 210 312 L 290 312" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="emotionService" data-edge-to="openaiService" data-edge-label="선곡 스트림" data-edge-key="1" data-edge-id="pick-stream" data-composition-points="375,280;375,256;566,256;566,122;590,122" d="M 375 280 L 375 264 Q 375 256 383 256 L 558 256 Q 566 256 566 248 L 566 130 Q 566 122 574 122 L 590 122" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="openaiService" data-edge-to="openaiApi" data-edge-label="stream · Structured Outputs" data-edge-key="2" data-edge-id="openai-call" data-composition-points="780,122;1210,122" d="M 780 122 L 1210 122" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="emotionService" data-edge-to="musicService" data-edge-label="곡 하나씩 push" data-edge-key="3" data-edge-id="push-pick" data-composition-points="460,312;590,312" d="M 460 312 L 590 312" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="musicService" data-edge-to="itunesService" data-edge-label="resolveTrack" data-edge-key="4" data-edge-id="resolve" data-composition-points="780,312;900,312" d="M 780 312 L 900 312" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="itunesService" data-edge-to="itunesApi" data-edge-label="GET 곡 검색" data-edge-key="5" data-edge-id="itunes-call" data-composition-points="1080,312;1210,312" d="M 1080 312 L 1210 312" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="itunesService" data-edge-to="cache" data-edge-label="get/set · 6h" data-edge-key="6" data-edge-id="cache-io" data-composition-points="990,344;990,470" d="M 990 344 L 990 470" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="emotionService" data-edge-to="dalleService" data-edge-label="getArtwork" data-edge-key="7" data-edge-id="artwork" data-composition-points="375,344;375,368;566,368;566,502;590,502" d="M 375 344 L 375 360 Q 375 368 383 368 L 558 368 Q 566 368 566 376 L 566 494 Q 566 502 574 502 L 590 502" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
 
         <!-- Components -->
-        <g id="node-frontend" data-node-id="frontend" data-node-label="프론트엔드" tabindex="0" role="button" aria-label="Focus 프론트엔드, React 19 + Vite (SPA), Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="React 19 + Vite (SPA)" data-node-context="Architecture component">
-          <title>프론트엔드 · React 19 + Vite (SPA) · Architecture component</title>
-          <rect x="40" y="280" width="160" height="64" rx="6" class="c-mask"/>
-          <rect x="40" y="280" width="160" height="64" rx="6" class="c-frontend" stroke-width="1.5"/>
+        <g id="node-frontend" data-node-id="frontend" data-node-label="프론트엔드" tabindex="0" role="button" aria-label="Focus 프론트엔드, React 19 + Vite · Vercel, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="React 19 + Vite · Vercel" data-node-tag="본 곡 이력 localStorage" data-node-context="Architecture component">
+          <title>프론트엔드 · React 19 + Vite · Vercel · Architecture component · 본 곡 이력 localStorage</title>
+          <rect x="40" y="280" width="170" height="64" rx="6" class="c-mask"/>
+          <rect x="40" y="280" width="170" height="64" rx="6" class="c-frontend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(46 286) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-detail-anchor x="120" y="310" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">프론트엔드</text>
-        <text data-detail="context" x="120" y="326" class="t-muted" font-size="9" text-anchor="middle">React 19 + Vite (SPA)</text>
+          <text data-detail-anchor x="125" y="310" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">프론트엔드</text>
+        <text data-detail="context" x="125" y="326" class="t-muted" font-size="9" text-anchor="middle">React 19 + Vite · Vercel</text>
+        <text data-detail="fine" x="125" y="336" class="t-frontend" font-size="7" text-anchor="middle">본 곡 이력 localStorage</text>
         </g>
 
-        <g id="node-emotionService" data-node-id="emotionService" data-node-label="EmotionService" tabindex="0" role="button" aria-label="Focus EmotionService, 오케스트레이터, 백엔드 (NestJS · apps/backend)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="오케스트레이터" data-node-context="백엔드 (NestJS · apps/backend)">
-          <title>EmotionService · 오케스트레이터 · 백엔드 (NestJS · apps/backend)</title>
-          <rect x="280" y="280" width="170" height="64" rx="6" class="c-mask"/>
-          <rect x="280" y="280" width="170" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(286 286) scale(0.6875)">
+        <g id="node-emotionService" data-node-id="emotionService" data-node-label="EmotionService" tabindex="0" role="button" aria-label="Focus EmotionService, 스트림 오케스트레이터, 백엔드 (NestJS · apps/backend · Railway)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="스트림 오케스트레이터" data-node-context="백엔드 (NestJS · apps/backend · Railway)">
+          <title>EmotionService · 스트림 오케스트레이터 · 백엔드 (NestJS · apps/backend · Railway)</title>
+          <rect x="290" y="280" width="170" height="64" rx="6" class="c-mask"/>
+          <rect x="290" y="280" width="170" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(296 286) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-detail-anchor x="365" y="310" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">EmotionService</text>
-        <text data-detail="context" x="365" y="326" class="t-muted" font-size="9" text-anchor="middle">오케스트레이터</text>
+          <text data-detail-anchor x="375" y="310" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">EmotionService</text>
+        <text data-detail="context" x="375" y="326" class="t-muted" font-size="9" text-anchor="middle">스트림 오케스트레이터</text>
         </g>
 
-        <g id="node-openaiService" data-node-id="openaiService" data-node-label="OpenAIService" tabindex="0" role="button" aria-label="Focus OpenAIService, 감정·시드곡 분석, 백엔드 (NestJS · apps/backend)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="감정·시드곡 분석" data-node-context="백엔드 (NestJS · apps/backend)">
-          <title>OpenAIService · 감정·시드곡 분석 · 백엔드 (NestJS · apps/backend)</title>
-          <rect x="590" y="60" width="170" height="64" rx="6" class="c-mask"/>
-          <rect x="590" y="60" width="170" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(596 66) scale(0.6875)">
+        <g id="node-openaiService" data-node-id="openaiService" data-node-label="OpenAIService" tabindex="0" role="button" aria-label="Focus OpenAIService, 감정 · 공감 문구 · 직접 선곡, 백엔드 (NestJS · apps/backend · Railway)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="감정 · 공감 문구 · 직접 선곡" data-node-tag="PickStreamParser" data-node-context="백엔드 (NestJS · apps/backend · Railway)">
+          <title>OpenAIService · 감정 · 공감 문구 · 직접 선곡 · 백엔드 (NestJS · apps/backend · Railway) · PickStreamParser</title>
+          <rect x="590" y="90" width="190" height="64" rx="6" class="c-mask"/>
+          <rect x="590" y="90" width="190" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(596 96) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-detail-anchor x="675" y="90" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">OpenAIService</text>
-        <text data-detail="context" x="675" y="106" class="t-muted" font-size="9" text-anchor="middle">감정·시드곡 분석</text>
+          <text data-detail-anchor x="685" y="120" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">OpenAIService</text>
+        <text data-detail="context" x="685" y="136" class="t-muted" font-size="9" text-anchor="middle">감정 · 공감 문구 · 직접 선곡</text>
+        <text data-detail="fine" x="685" y="146" class="t-backend" font-size="7" text-anchor="middle">PickStreamParser</text>
         </g>
 
-        <g id="node-musicService" data-node-id="musicService" data-node-label="MusicService" tabindex="0" role="button" aria-label="Focus MusicService, 추천 파이프라인, 백엔드 (NestJS · apps/backend)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="추천 파이프라인" data-node-context="백엔드 (NestJS · apps/backend)">
-          <title>MusicService · 추천 파이프라인 · 백엔드 (NestJS · apps/backend)</title>
-          <rect x="590" y="280" width="170" height="64" rx="6" class="c-mask"/>
-          <rect x="590" y="280" width="170" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
+        <g id="node-musicService" data-node-id="musicService" data-node-label="MusicService" tabindex="0" role="button" aria-label="Focus MusicService, 지역 쿼터 6:3:1, 백엔드 (NestJS · apps/backend · Railway)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="지역 쿼터 6:3:1" data-node-tag="처음 보는 곡 우선" data-node-context="백엔드 (NestJS · apps/backend · Railway)">
+          <title>MusicService · 지역 쿼터 6:3:1 · 백엔드 (NestJS · apps/backend · Railway) · 처음 보는 곡 우선</title>
+          <rect x="590" y="280" width="190" height="64" rx="6" class="c-mask"/>
+          <rect x="590" y="280" width="190" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(596 286) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-detail-anchor x="675" y="310" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">MusicService</text>
-        <text data-detail="context" x="675" y="326" class="t-muted" font-size="9" text-anchor="middle">추천 파이프라인</text>
+          <text data-detail-anchor x="685" y="310" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">MusicService</text>
+        <text data-detail="context" x="685" y="326" class="t-muted" font-size="9" text-anchor="middle">지역 쿼터 6:3:1</text>
+        <text data-detail="fine" x="685" y="336" class="t-backend" font-size="7" text-anchor="middle">처음 보는 곡 우선</text>
         </g>
 
-        <g id="node-dalleService" data-node-id="dalleService" data-node-label="DalleService" tabindex="0" role="button" aria-label="Focus DalleService, 디저트 이미지 생성, 백엔드 (NestJS · apps/backend)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="디저트 이미지 생성" data-node-context="백엔드 (NestJS · apps/backend)">
-          <title>DalleService · 디저트 이미지 생성 · 백엔드 (NestJS · apps/backend)</title>
-          <rect x="590" y="500" width="170" height="64" rx="6" class="c-mask"/>
-          <rect x="590" y="500" width="170" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(596 506) scale(0.6875)">
+        <g id="node-dalleService" data-node-id="dalleService" data-node-label="DalleService" tabindex="0" role="button" aria-label="Focus DalleService, 감정별 정적 아트워크, 백엔드 (NestJS · apps/backend · Railway)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="감정별 정적 아트워크" data-node-context="백엔드 (NestJS · apps/backend · Railway)">
+          <title>DalleService · 감정별 정적 아트워크 · 백엔드 (NestJS · apps/backend · Railway)</title>
+          <rect x="590" y="470" width="190" height="64" rx="6" class="c-mask"/>
+          <rect x="590" y="470" width="190" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(596 476) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-detail-anchor x="675" y="530" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">DalleService</text>
-        <text data-detail="context" x="675" y="546" class="t-muted" font-size="9" text-anchor="middle">디저트 이미지 생성</text>
+          <text data-detail-anchor x="685" y="500" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">DalleService</text>
+        <text data-detail="context" x="685" y="516" class="t-muted" font-size="9" text-anchor="middle">감정별 정적 아트워크</text>
         </g>
 
-        <g id="node-lastfmService" data-node-id="lastfmService" data-node-label="LastfmService" tabindex="0" role="button" aria-label="Focus LastfmService, 협업 필터링 확장, 백엔드 (NestJS · apps/backend)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="협업 필터링 확장" data-node-context="백엔드 (NestJS · apps/backend)">
-          <title>LastfmService · 협업 필터링 확장 · 백엔드 (NestJS · apps/backend)</title>
-          <rect x="900" y="140" width="170" height="64" rx="6" class="c-mask"/>
-          <rect x="900" y="140" width="170" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(906 146) scale(0.6875)">
+        <g id="node-itunesService" data-node-id="itunesService" data-node-label="ITunesService" tabindex="0" role="button" aria-label="Focus ITunesService, 곡명 · 아티스트 대조, 백엔드 (NestJS · apps/backend · Railway)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="곡명 · 아티스트 대조" data-node-context="백엔드 (NestJS · apps/backend · Railway)">
+          <title>ITunesService · 곡명 · 아티스트 대조 · 백엔드 (NestJS · apps/backend · Railway)</title>
+          <rect x="900" y="280" width="180" height="64" rx="6" class="c-mask"/>
+          <rect x="900" y="280" width="180" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(906 286) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-detail-anchor x="985" y="170" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">LastfmService</text>
-        <text data-detail="context" x="985" y="186" class="t-muted" font-size="9" text-anchor="middle">협업 필터링 확장</text>
+          <text data-detail-anchor x="990" y="310" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">ITunesService</text>
+        <text data-detail="context" x="990" y="326" class="t-muted" font-size="9" text-anchor="middle">곡명 · 아티스트 대조</text>
         </g>
 
-        <g id="node-cache" data-node-id="cache" data-node-label="In-Memory Cache" tabindex="0" role="button" aria-label="Focus In-Memory Cache, NestJS CacheModule, 백엔드 (NestJS · apps/backend)" aria-pressed="false" data-node-kind="database" data-node-sublabel="NestJS CacheModule" data-node-context="백엔드 (NestJS · apps/backend)">
-          <title>In-Memory Cache · NestJS CacheModule · 백엔드 (NestJS · apps/backend)</title>
-          <rect x="900" y="280" width="170" height="64" rx="6" class="c-mask"/>
-          <rect x="900" y="280" width="170" height="64" rx="6" class="c-database" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(906 286) scale(0.6875)">
+        <g id="node-cache" data-node-id="cache" data-node-label="In-Memory Cache" tabindex="0" role="button" aria-label="Focus In-Memory Cache, NestJS CacheModule, 백엔드 (NestJS · apps/backend · Railway)" aria-pressed="false" data-node-kind="database" data-node-sublabel="NestJS CacheModule" data-node-context="백엔드 (NestJS · apps/backend · Railway)">
+          <title>In-Memory Cache · NestJS CacheModule · 백엔드 (NestJS · apps/backend · Railway)</title>
+          <rect x="900" y="470" width="180" height="64" rx="6" class="c-mask"/>
+          <rect x="900" y="470" width="180" height="64" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(906 476) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-detail-anchor x="985" y="310" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">In-Memory Cache</text>
-        <text data-detail="context" x="985" y="326" class="t-muted" font-size="9" text-anchor="middle">NestJS CacheModule</text>
+          <text data-detail-anchor x="990" y="500" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">In-Memory Cache</text>
+        <text data-detail="context" x="990" y="516" class="t-muted" font-size="9" text-anchor="middle">NestJS CacheModule</text>
         </g>
 
-        <g id="node-itunesService" data-node-id="itunesService" data-node-label="ITunesService" tabindex="0" role="button" aria-label="Focus ITunesService, 곡 검색·해석, 백엔드 (NestJS · apps/backend)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="곡 검색·해석" data-node-context="백엔드 (NestJS · apps/backend)">
-          <title>ITunesService · 곡 검색·해석 · 백엔드 (NestJS · apps/backend)</title>
-          <rect x="900" y="420" width="170" height="64" rx="6" class="c-mask"/>
-          <rect x="900" y="420" width="170" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(906 426) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-detail-anchor x="985" y="450" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">ITunesService</text>
-        <text data-detail="context" x="985" y="466" class="t-muted" font-size="9" text-anchor="middle">곡 검색·해석</text>
-        </g>
-
-        <g id="node-openaiApi" data-node-id="openaiApi" data-node-label="OpenAI API" tabindex="0" role="button" aria-label="Focus OpenAI API, gpt-4.1-mini, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="gpt-4.1-mini" data-node-context="Architecture component">
-          <title>OpenAI API · gpt-4.1-mini · Architecture component</title>
-          <rect x="1210" y="60" width="170" height="64" rx="6" class="c-mask"/>
-          <rect x="1210" y="60" width="170" height="64" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(1216 66) scale(0.6875)">
+        <g id="node-openaiApi" data-node-id="openaiApi" data-node-label="OpenAI API" tabindex="0" role="button" aria-label="Focus OpenAI API, gpt-6-luna, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="gpt-6-luna" data-node-context="Architecture component">
+          <title>OpenAI API · gpt-6-luna · Architecture component</title>
+          <rect x="1210" y="90" width="170" height="64" rx="6" class="c-mask"/>
+          <rect x="1210" y="90" width="170" height="64" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(1216 96) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-detail-anchor x="1295" y="90" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">OpenAI API</text>
-        <text data-detail="context" x="1295" y="106" class="t-muted" font-size="9" text-anchor="middle">gpt-4.1-mini</text>
+          <text data-detail-anchor x="1295" y="120" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">OpenAI API</text>
+        <text data-detail="context" x="1295" y="136" class="t-muted" font-size="9" text-anchor="middle">gpt-6-luna</text>
         </g>
 
-        <g id="node-lastfmApi" data-node-id="lastfmApi" data-node-label="Last.fm API" tabindex="0" role="button" aria-label="Focus Last.fm API, track.getSimilar, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="track.getSimilar" data-node-context="Architecture component">
-          <title>Last.fm API · track.getSimilar · Architecture component</title>
-          <rect x="1210" y="140" width="170" height="64" rx="6" class="c-mask"/>
-          <rect x="1210" y="140" width="170" height="64" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(1216 146) scale(0.6875)">
+        <g id="node-itunesApi" data-node-id="itunesApi" data-node-label="iTunes Search API" tabindex="0" role="button" aria-label="Focus iTunes Search API, /search · /lookup, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="/search · /lookup" data-node-context="Architecture component">
+          <title>iTunes Search API · /search · /lookup · Architecture component</title>
+          <rect x="1210" y="280" width="170" height="64" rx="6" class="c-mask"/>
+          <rect x="1210" y="280" width="170" height="64" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(1216 286) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-detail-anchor x="1295" y="170" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Last.fm API</text>
-        <text data-detail="context" x="1295" y="186" class="t-muted" font-size="9" text-anchor="middle">track.getSimilar</text>
-        </g>
-
-        <g id="node-itunesApi" data-node-id="itunesApi" data-node-label="iTunes Search API" tabindex="0" role="button" aria-label="Focus iTunes Search API, kr → us → jp, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="kr → us → jp" data-node-context="Architecture component">
-          <title>iTunes Search API · kr → us → jp · Architecture component</title>
-          <rect x="1210" y="420" width="170" height="64" rx="6" class="c-mask"/>
-          <rect x="1210" y="420" width="170" height="64" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(1216 426) scale(0.6875)">
-            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
-            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-detail-anchor x="1295" y="450" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">iTunes Search API</text>
-        <text data-detail="context" x="1295" y="466" class="t-muted" font-size="9" text-anchor="middle">kr → us → jp</text>
+          <text data-detail-anchor x="1295" y="310" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">iTunes Search API</text>
+        <text data-detail="context" x="1295" y="326" class="t-muted" font-size="9" text-anchor="middle">/search · /lookup</text>
         </g>
 
         <!-- Connection labels -->
-        <g data-detail="context" data-edge-from="frontend" data-edge-to="emotionService" data-edge-label="POST /analyze · SSE /analyze-stream" data-edge-key="0" data-edge-id="frontend-to-emotion">
-          <rect x="151" y="348" width="178" height="14" rx="3" class="c-mask"/>
-          <text x="240" y="358" class="t-backend" font-size="8" text-anchor="middle">POST /analyze · SSE /analyze-stream</text>
+        <g data-detail="context" data-edge-from="frontend" data-edge-to="emotionService" data-edge-label="POST /analyze-stream" data-edge-key="0" data-edge-id="stream-request">
+          <rect x="197" y="266" width="106" height="14" rx="3" class="c-mask"/>
+          <text x="250" y="276" class="t-backend" font-size="8" text-anchor="middle">POST /analyze-stream</text>
         </g>
-        <g data-detail="context" data-edge-from="emotionService" data-edge-to="openaiService" data-edge-label="analyzeEmotion(text)" data-edge-key="1" data-edge-id="emotion-to-openai">
-          <rect x="467" y="182" width="106" height="14" rx="3" class="c-mask"/>
-          <text x="520" y="192" class="t-muted" font-size="8" text-anchor="middle">analyzeEmotion(text)</text>
+        <g data-detail="context" data-edge-from="emotionService" data-edge-to="openaiService" data-edge-label="선곡 스트림" data-edge-key="1" data-edge-id="pick-stream">
+          <rect x="439.1" y="236" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="470.5" y="246" class="t-muted" font-size="8" text-anchor="middle">선곡 스트림</text>
         </g>
-        <g data-detail="context" data-edge-from="emotionService" data-edge-to="musicService" data-edge-label="getRecommendations(seeds) × 2 병렬" data-edge-key="2" data-edge-id="emotion-to-music-immerse">
-          <rect x="433.4" y="344" width="173.2" height="14" rx="3" class="c-mask"/>
-          <text x="520" y="354" class="t-muted" font-size="8" text-anchor="middle">getRecommendations(seeds) × 2 병렬</text>
+        <g data-detail="context" data-edge-from="openaiService" data-edge-to="openaiApi" data-edge-label="stream · Structured Outputs" data-edge-key="2" data-edge-id="openai-call">
+          <rect x="925.2" y="102" width="139.6" height="14" rx="3" class="c-mask"/>
+          <text x="995" y="112" class="t-muted" font-size="8" text-anchor="middle">stream · Structured Outputs</text>
         </g>
-        <g data-detail="context" data-edge-from="emotionService" data-edge-to="dalleService" data-edge-label="generateDessertImage()" data-edge-key="3" data-edge-id="emotion-to-dalle">
-          <rect x="462.2" y="402" width="115.6" height="14" rx="3" class="c-mask"/>
-          <text x="520" y="412" class="t-muted" font-size="8" text-anchor="middle">generateDessertImage()</text>
+        <g data-detail="context" data-edge-from="emotionService" data-edge-to="musicService" data-edge-label="곡 하나씩 push" data-edge-key="3" data-edge-id="push-pick">
+          <rect x="486.4" y="292" width="77.2" height="14" rx="3" class="c-mask"/>
+          <text x="525" y="302" class="t-backend" font-size="8" text-anchor="middle">곡 하나씩 push</text>
         </g>
-        <g data-detail="context" data-edge-from="openaiService" data-edge-to="openaiApi" data-edge-label="POST /chat/completions" data-edge-key="4" data-edge-id="openai-to-api">
-          <rect x="927.2" y="72" width="115.6" height="14" rx="3" class="c-mask"/>
-          <text x="985" y="82" class="t-muted" font-size="8" text-anchor="middle">POST /chat/completions</text>
+        <g data-detail="context" data-edge-from="musicService" data-edge-to="itunesService" data-edge-label="resolveTrack" data-edge-key="4" data-edge-id="resolve">
+          <rect x="806.2" y="292" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="840" y="302" class="t-backend" font-size="8" text-anchor="middle">resolveTrack</text>
         </g>
-        <g data-detail="context" data-edge-from="musicService" data-edge-to="lastfmService" data-edge-label="getSimilarTracks(seed) 지역별" data-edge-key="5" data-edge-id="music-to-lastfm">
-          <rect x="755.4" y="218.5" width="149.2" height="14" rx="3" class="c-mask"/>
-          <text x="830" y="228.5" class="t-muted" font-size="8" text-anchor="middle">getSimilarTracks(seed) 지역별</text>
+        <g data-detail="context" data-edge-from="itunesService" data-edge-to="itunesApi" data-edge-label="GET 곡 검색" data-edge-key="5" data-edge-id="itunes-call">
+          <rect x="1113.6" y="292" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="1145" y="302" class="t-backend" font-size="8" text-anchor="middle">GET 곡 검색</text>
         </g>
-        <g data-detail="context" data-edge-from="musicService" data-edge-to="itunesService" data-edge-label="resolveTrack(candidate)" data-edge-key="6" data-edge-id="music-to-itunes">
-          <rect x="769.8" y="365.5" width="120.39999999999999" height="14" rx="3" class="c-mask"/>
-          <text x="830" y="375.5" class="t-muted" font-size="8" text-anchor="middle">resolveTrack(candidate)</text>
+        <g data-detail="context" data-edge-from="itunesService" data-edge-to="cache" data-edge-label="get/set · 6h" data-edge-key="6" data-edge-id="cache-io">
+          <rect x="956.2" y="348" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="990" y="358" class="t-muted" font-size="8" text-anchor="middle">get/set · 6h</text>
         </g>
-        <g data-detail="context" data-edge-from="lastfmService" data-edge-to="lastfmApi" data-edge-label="GET track.getSimilar" data-edge-key="7" data-edge-id="lastfm-to-api">
-          <rect x="1087" y="152" width="106" height="14" rx="3" class="c-mask"/>
-          <text x="1140" y="162" class="t-muted" font-size="8" text-anchor="middle">GET track.getSimilar</text>
-        </g>
-        <g data-detail="context" data-edge-from="itunesService" data-edge-to="itunesApi" data-edge-label="GET /search" data-edge-key="8" data-edge-id="itunes-to-api">
-          <rect x="1108.6" y="432" width="62.8" height="14" rx="3" class="c-mask"/>
-          <text x="1140" y="442" class="t-muted" font-size="8" text-anchor="middle">GET /search</text>
-        </g>
-        <g data-detail="context" data-edge-from="lastfmService" data-edge-to="cache" data-edge-label="get/set · 6h 버킷" data-edge-key="9" data-edge-id="lastfm-to-cache">
-          <rect x="939.2" y="208" width="91.6" height="14" rx="3" class="c-mask"/>
-          <text x="985" y="218" class="t-muted" font-size="8" text-anchor="middle">get/set · 6h 버킷</text>
-        </g>
-        <g data-detail="context" data-edge-from="itunesService" data-edge-to="cache" data-edge-label="get/set · 6h 버킷" data-edge-key="10" data-edge-id="itunes-to-cache">
-          <rect x="939.2" y="400" width="91.6" height="14" rx="3" class="c-mask"/>
-          <text x="985" y="410" class="t-muted" font-size="8" text-anchor="middle">get/set · 6h 버킷</text>
-        </g>
-        <g data-detail="context" data-edge-from="dalleService" data-edge-to="openaiApi" data-edge-label="POST /images/generations" data-edge-key="11" data-edge-id="dalle-to-api">
-          <rect x="1087.4" y="522" width="125.19999999999999" height="14" rx="3" class="c-mask"/>
-          <text x="1150" y="532" class="t-muted" font-size="8" text-anchor="middle">POST /images/generations</text>
+        <g data-detail="context" data-edge-from="emotionService" data-edge-to="dalleService" data-edge-label="getArtwork" data-edge-key="7" data-edge-id="artwork">
+          <rect x="441.5" y="348" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="470.5" y="358" class="t-messagebus" font-size="8" text-anchor="middle">getArtwork</text>
         </g>
 
         <!-- Legend -->
