@@ -45,23 +45,23 @@ const mainSkills = [
     name: 'JavaScript',
     icon: '/icons/javascript.svg',
     descs: [
-      '비동기 흐름과 요청 상태(로딩·중복 방지)를 직접 다뤘습니다.',
-      '재귀 함수와 setTimeout으로 타이핑 인터랙션을 구현했습니다.',
+      'LLM 스트리밍 JSON을 직접 파싱해 곡 단위로 처리했습니다.',
+      'Promise 거부로 서버가 꺼지던 버그를 원인부터 고쳤습니다.',
     ],
   },
   {
     name: 'TypeScript',
     icon: '/icons/typescript.svg',
     descs: [
-      '유니언 타입으로 잘못된 상태 조합을 원천 차단했습니다.',
-      '제네릭 유틸로 흩어진 로직을 한곳에 모은 경험이 있습니다.',
+      '판별 유니언으로 외부 API 결과를 상태별로 처리했습니다.',
+      '제네릭과 Zod로 API 응답 타입을 추론·검증했습니다.',
     ],
   },
   {
     name: 'React',
     icon: '/icons/react.svg',
     descs: [
-      '반복 로직을 커스텀 훅으로 분리해 컴포넌트를 얇게 유지했습니다.',
+      '월별 데이터를 ref에 캐시해 달력 전환 대기를 없앴습니다.',
       'Zustand selector로 필요한 값만 구독해 리렌더를 줄였습니다.',
     ],
   },
@@ -69,16 +69,16 @@ const mainSkills = [
     name: 'Next.js',
     icon: '/icons/next.svg',
     descs: [
-      'App Router에서 서버·클라이언트 컴포넌트를 나눠 설계했습니다.',
-      '라우트별 메타데이터·사이트맵으로 SEO를 정비했습니다.',
+      'BFF를 두어 인증 토큰을 HttpOnly 쿠키로만 다뤘습니다.',
+      'next/dynamic으로 차트를 지연 로딩해 번들을 나눴습니다.',
     ],
   },
   {
     name: 'NestJS',
     icon: '/icons/nestjs.svg',
     descs: [
-      'REST API를 설계해 Railway에 배포·운영했습니다.',
-      'SSE와 외부 API 병렬 호출로 응답 시간을 줄였습니다.',
+      '토큰 회전과 AI 한도를 조건부 UPDATE로 처리했습니다.',
+      '곡 단위 SSE로 첫 곡 도착을 12.19→3.18초로 줄였습니다.',
     ],
   },
 ] as const;
