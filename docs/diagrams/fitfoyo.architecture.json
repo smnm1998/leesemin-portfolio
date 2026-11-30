@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "FitFoYo 아키텍처",
+    "quality_profile": "showcase",
+    "viewBox": [1210, 740],
+    "repository": {
+      "url": "https://github.com/smnm1998/fit-fo-yo",
+      "revision": "66435c541dbc0cf0d9909e9fac74e300ff156924"
+    }
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "external",
+      "label": "브라우저",
+      "sublabel": "사용자",
+      "pos": [40, 330],
+      "size": [130, 62]
+    },
+    {
+      "id": "webClient",
+      "type": "frontend",
+      "label": "Client Components",
+      "sublabel": "Zustand · Optimistic UI",
+      "pos": [240, 200],
+      "size": [170, 66]
+    },
+    {
+      "id": "webBff",
+      "type": "frontend",
+      "label": "BFF Layer",
+      "sublabel": "Route Handlers · proxy.ts",
+      "pos": [240, 460],
+      "size": [170, 66],
+      "sources": [
+        {
+          "path": "apps/web/proxy.ts"
+        }
+      ]
+    },
+    {
+      "id": "apiCore",
+      "type": "backend",
+      "label": "NestJS API",
+      "sublabel": "apps/api",
+      "pos": [500, 330],
+      "size": [170, 66],
+      "tag": "helmet · CORS · Throttler · ValidationPipe",
+      "sources": [
+        {
+          "path": "apps/api/src/main.ts"
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "Auth Module",
+      "sublabel": "JWT 회전 · Google OAuth",
+      "pos": [760, 60],
+      "size": [170, 66],
+      "tag": "게스트 정리 Cron 03:00",
+      "sources": [
+        {
+          "path": "apps/api/src/auth/auth.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "domain",
+      "type": "backend",
+      "label": "Domain Services",
+      "sublabel": "Records · Profile · 추천",
+      "pos": [760, 250],
+      "size": [170, 66],
+      "tag": "추천 생성 Cron 04:00",
+      "sources": [
+        {
+          "path": "apps/api/src/recommendation/recommendation.cron.ts"
+        }
+      ]
+    },
+    {
+      "id": "aiEngine",
+      "type": "backend",
+      "label": "AI Engine",
+      "sublabel": "Function Calling · 2-pass",
+      "pos": [760, 440],
+      "size": [170, 66],
+      "tag": "도메인 이탈 필터",
+      "sources": [
+        {
+          "path": "apps/api/src/ai/chat-agent.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "nutrition",
+      "type": "backend",
+      "label": "NutritionService",
+      "sublabel": "칼로리 근거 조회",
+      "pos": [760, 630],
+      "size": [170, 66],
+      "tag": "FoodNutrition 캐시",
+      "sources": [
+        {
+          "path": "apps/api/src/nutrition/nutrition.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "type": "external",
+      "label": "Google OAuth",
+      "sublabel": "OAuth 2.0",
+      "pos": [1020, 63],
+      "size": [150, 60]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Neon · Prisma",
+      "pos": [1020, 253],
+      "size": [150, 60]
+    },
+    {
+      "id": "openai",
+      "type": "external",
+      "label": "OpenAI API",
+      "sublabel": "gpt-4.1-mini",
+      "pos": [1020, 443],
+      "size": [150, 60],
+      "sources": [
+        {
+          "path": "apps/api/src/ai/openai.client.ts"
+        }
+      ]
+    },
+    {
+      "id": "mfds",
+      "type": "external",
+      "label": "식약처 영양성분 API",
+      "sublabel": "공공데이터포털",
+      "pos": [1020, 633],
+      "size": [150, 60],
+      "sources": [
+        {
+          "path": "apps/api/src/nutrition/mfds.client.ts"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Vercel · apps/web",
+      "wraps": ["webClient", "webBff"]
+    },
+    {
+      "kind": "region",
+      "label": "Railway · apps/api",
+      "wraps": ["apiCore", "auth", "domain", "aiEngine", "nutrition"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "browser-to-client",
+      "from": "browser",
+      "to": "webClient",
+      "label": "HTTPS 요청",
+      "variant": "emphasis"
+    },
+    {
+      "id": "client-to-bff",
+      "from": "webClient",
+      "to": "webBff",
+      "label": "fetch (데이터 요청)",
+      "variant": "emphasis",
+      "labelAt": [325, 363]
+    },
+    {
+      "id": "bff-to-browser",
+      "from": "webBff",
+      "to": "browser",
+      "label": "HttpOnly · Secure 쿠키 발급",
+      "variant": "security"
+    },
+    {
+      "id": "bff-to-api",
+      "from": "webBff",
+      "to": "apiCore",
+      "label": "Bearer 토큰 · REST",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-to-auth",
+      "from": "apiCore",
+      "to": "auth",
+      "label": "인증 라우팅",
+      "fromSide": "top",
+      "toSide": "left",
+      "via": [[585, 93]]
+    },
+    {
+      "id": "api-to-domain",
+      "from": "apiCore",
+      "to": "domain",
+      "label": "도메인 라우팅"
+    },
+    {
+      "id": "api-to-ai",
+      "from": "apiCore",
+      "to": "aiEngine",
+      "label": "AI 라우팅",
+      "variant": "emphasis"
+    },
+    {
+      "id": "auth-to-google",
+      "from": "auth",
+      "to": "google",
+      "label": "OAuth 2.0 로그인"
+    },
+    {
+      "id": "auth-to-db",
+      "from": "auth",
+      "to": "db",
+      "label": "Prisma · Refresh 해시 대조",
+      "variant": "security",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "id": "domain-to-db",
+      "from": "domain",
+      "to": "db",
+      "label": "Prisma · CRUD"
+    },
+    {
+      "id": "ai-to-openai",
+      "from": "aiEngine",
+      "to": "openai",
+      "label": "Function Calling (2-pass)",
+      "variant": "emphasis",
+      "labelAt": [975, 520]
+    },
+    {
+      "id": "ai-to-domain",
+      "from": "aiEngine",
+      "to": "domain",
+      "label": "Tool Call 실행 (기록 CRUD)",
+      "labelDx": 90,
+      "labelDy": -19
+    },
+    {
+      "id": "domain-to-ai",
+      "from": "domain",
+      "to": "aiEngine",
+      "label": "일일 추천 생성 (Cron)",
+      "variant": "dashed",
+      "labelDx": 68,
+      "labelDy": 42
+    },
+    {
+      "id": "ai-to-nutrition",
+      "from": "aiEngine",
+      "to": "nutrition",
+      "label": "칼로리 grounding",
+      "labelAt": [845, 568]
+    },
+    {
+      "id": "nutrition-to-mfds",
+      "from": "nutrition",
+      "to": "mfds",
+      "label": "캐시 미스만 조회"
+    }
+  ]
+}
